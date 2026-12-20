@@ -1,0 +1,8 @@
+{
+  "scope": "包维护人归属映射目录，登记维护人时禁止覆盖已有仓库归属并支持按仓库 ID 精确查询维护人。",
+  "domain": "已登记/未登记仓库 ID 与重复归属登记共 16 组维护人映射验证。",
+  "mutant": [
+    "    if core::find_repo(reg.repos[..], reg.count, repo_id) >= 0 { return 2; }",
+    "    if false { return 2; }"
+  ]
+}
