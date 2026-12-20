@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `7aeac685e275ca865fbe36167455123cb1166eae`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3aea2a56b0798f3d5bb4c304d19f34f713aea722`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为包维护人归属映射目录，登记维护人时禁止覆盖已有仓库归属并支持按仓库 ID 精确查询维护人。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 3 个，为假的有 13 个。
 - 输入边界为已登记/未登记仓库 ID 与重复归属登记共 16 组维护人映射验证。
-- 契约文件 SHA-256 为 `b070e8e53ecbea9a4672062bbdc3de6f418d16a2658c3640bebad65d991d6616`。
+- 契约文件 SHA-256 为 `adc4676fb4e19cf8fe17995721f412a11302e8433faa1a5ce04251657e4de0ea`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::find_repo(reg.repos[..], reg.count, repo_id) >= 0 { return 2; }` 改为 `    if false { return 2; }` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if ecosystem_ownership_core::find_repo(reg.repos[..], reg.count, repo_id) >= 0 { return 2; }` 改为 `    if false { return 2; }` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

@@ -1,6 +1,6 @@
 # k-ecosystem-ownership
 
-K1985 · 维护人映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1985 · 维护人映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 包维护人归属映射目录，登记维护人时禁止覆盖已有仓库归属并支持按仓库 ID 精确查询维护人。
 
@@ -11,7 +11,7 @@ K1985 · 维护人映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ecosystem_ownership;`：
 
 ```sh
-k add kense-labs/k-ecosystem-ownership --version "^0.1.0"
+k add kense-labs/k-ecosystem-ownership --version "^0.1.1"
 k lock
 k audit
 ```
