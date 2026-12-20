@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_ownership_core;
 
 import std;
 

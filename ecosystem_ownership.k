@@ -1,7 +1,7 @@
 namespace ecosystem_ownership;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_ownership_core;
 
 struct OwnerRegistry {
     count:  i64     = 0,
@@ -24,7 +24,7 @@ fn ownership_diagnostic(rc: i64) -> const u8[:] {
 
 fn register_owner(reg: OwnerRegistry&, repo_id: i64, owner_id: i64) -> i64 {
     if repo_id <= 0 || owner_id <= 0 || reg.count >= 16 { return 1; }
-    if core::find_repo(reg.repos[..], reg.count, repo_id) >= 0 { return 2; }
+    if ecosystem_ownership_core::find_repo(reg.repos[..], reg.count, repo_id) >= 0 { return 2; }
     reg.repos[reg.count] = repo_id;
     reg.owners[reg.count] = owner_id;
     reg.count += 1;
@@ -35,7 +35,7 @@ fn find_owner(reg: OwnerRegistry&, repo_id: i64) -> OwnerResult {
     if repo_id <= 0 {
         return OwnerResult { ok: false, rc: 1, .. };
     }
-    let idx = core::find_repo(reg.repos[..], reg.count, repo_id);
+    let idx = ecosystem_ownership_core::find_repo(reg.repos[..], reg.count, repo_id);
     if idx < 0 {
         return OwnerResult { ok: false, rc: 3, .. };
     }
